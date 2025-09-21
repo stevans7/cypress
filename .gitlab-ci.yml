@@ -1,0 +1,41 @@
+stages:
+  - install
+  - test
+  - report
+
+# Étape 1 : Installer les dépendances
+install_dependencies:
+  stage: install
+  image: cypress/base:18.16.0 # Image Docker avec Node + browsers
+  script:
+    - npm ci
+  cache:
+    paths:
+      - node_modules/
+
+# Étape 2 : Lancer Cypress
+run_cypress_tests:
+  stage: test
+  image: cypress/base:18.16.0
+  script:
+    - npx cypress run --reporter junit --reporter-options "mochaFile=results/test-[hash].xml,toConsole=true"
+  artifacts:
+    when: always
+    paths:
+      - results/*.xml
+      - cypress/screenshots/
+      - cypress/videos/
+    reports:
+      junit: results/*.xml
+
+# Étape 3 : Archiver les résultats
+archive_results:
+  stage: report
+  script:
+    - echo "Rapport généré."
+  artifacts:
+    when: always
+    paths:
+      - results/*.xml
+      - cypress/screenshots/
+      - cypress/videos/

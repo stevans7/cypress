@@ -35,10 +35,10 @@ pipeline {
 
     post {
         always {
-            echo "Pipeline terminé."
+            echo("Pipeline terminé.")
         }
         failure {
-            echo "⚠️ Les tests ont échoué."
+            echo("Les tests ont échoué.") 
         }
     }
 }
