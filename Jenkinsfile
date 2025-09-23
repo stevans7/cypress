@@ -19,7 +19,7 @@ pipeline {
         stage('Run Cypress Tests') {
             steps {
                 // Lance les tests Cypress en headless et génère un rapport JUnit
-                sh 'npx cypress run --reporter junit --reporter-options "mochaFile=results/test-[hash].xml,toConsole=true"'
+                bat 'npx cypress run --reporter junit --reporter-options "mochaFile=results/test-[hash].xml,toConsole=true"'
             }
         }
 
