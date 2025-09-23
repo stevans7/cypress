@@ -11,21 +11,21 @@ pipeline {
 
         stage('Install dependencies') {
             steps {
-                // Installe les modules Node.js nécessaires
+                // Installe les modules Node
                 bat 'npm install'
             }
         }
 
         stage('Run Cypress Tests') {
             steps {
-                // Lance les tests Cypress en headless et génère un rapport JUnit
-                bat 'npx cypress run --reporter junit --reporter-options "mochaFile=results/test-[hash].xml,toConsole=true"'
+                // Lance le test sans interface
+                bat 'npx cypress run '
             }
         }
 
         stage('Archive Results') {
             steps {
-                // Archive les résultats pour pouvoir les consulter dans Jenkins
+                // Archive les résultats 
                 junit 'results/*.xml'
                 archiveArtifacts artifacts: 'cypress/screenshots/**/*.*', allowEmptyArchive: true
                 archiveArtifacts artifacts: 'cypress/videos/**/*.*', allowEmptyArchive: true
