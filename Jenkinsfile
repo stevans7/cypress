@@ -5,7 +5,7 @@ pipeline {
         stage('Checkout') {
             steps {
                 // Récupère le code depuis Git
-                git branch: 'main', url: 'https://gitlab.com/ton-compte/ton-projet.git'
+                git branch: 'main', url: 'https://github.com/stevans7/cypress.git'
             }
         }
 

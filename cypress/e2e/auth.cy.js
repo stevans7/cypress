@@ -41,7 +41,34 @@ describe('Creer un compte, puis se connecter', () => {
     });
 
     it('Scroller vers le bas de la page', () => {
-        cy.contains('Sony vaio i7').scrollIntoView()
+        cy.contains('Sony vaio i7').scrollIntoView();
     });
+
+    it('Aller a la prochaine page', () => {
+        cy.get('.page-link').contains('Next').click();
+
+        cy.wait(5000);
+    });
+
     
+
+    it('Trouver le produit', () => {
+      
+        cy.contains('MacBook Pro').scrollIntoView
+
+        cy.wait(5000);
+
+    });
+
+    
+
+    it('Voir le produit', () => {
+        cy.contains('MacBook Pro').click
+
+        cy.wait(5000);
+    
+        cy.screenshot('Photo du produit');
+    });
+
+
 });
