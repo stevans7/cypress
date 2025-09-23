@@ -12,7 +12,7 @@ pipeline {
         stage('Install dependencies') {
             steps {
                 // Installe les modules Node.js nécessaires
-                sh 'npm install'
+                bat 'npm install'
             }
         }
 
